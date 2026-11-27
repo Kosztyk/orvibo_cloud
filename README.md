@@ -9,6 +9,13 @@
 >
 > Set up Home Assistant’s [Google Assistant SDK integration](https://www.home-assistant.io/integrations/google_assistant_sdk/) and select **Control Entities with Google Assistant SDK Execution** in FaserF’s integration. **Cloud Only** mode is sufficient for linked devices.
 
+> [!TIP]
+> **Control ORVIBO devices through Amazon Alexa**
+>
+> If your ORVIBO devices are already linked to Alexa, you can import and control supported devices in Home Assistant using the [Alexa Media Player fork (v5.23.0)](https://github.com/Kosztyk/alexa_media_player/releases/tag/v5.23.0).
+>
+> Use the integration’s device picker to choose which devices to import. Supported ORVIBO RF blinds appear as Home Assistant covers.
+
 <img width="512" height="512" alt="ORVIBO Cloud" src="https://github.com/user-attachments/assets/10a03183-279c-44c6-9bff-c0eaab6959f2" />
 
 # ORVIBO Cloud for Home Assistant
