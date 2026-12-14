@@ -2,6 +2,20 @@
 >
 > Vendor TLS client credentials have been removed from this source. Affected releases and historical copies are being withdrawn following ORVIBO's reported refusal to authorize redistribution of those credentials. The current binary cloud transport requires the removed credentials, so clean installations cannot use that transport. The climate encoders, device profiles and test records remain available for continued development. Cleanup coordination is tracked in [issue #6](https://github.com/Kosztyk/orvibo_cloud/issues/6).
 
+> [!TIP]
+> **Control ORVIBO devices through Google Home**
+>
+> If your ORVIBO devices are already linked to Google Home, you can control supported devices from Home Assistant using [FaserF’s Google Home integration](https://github.com/FaserF/ha-googlehome).
+>
+> Set up Home Assistant’s [Google Assistant SDK integration](https://www.home-assistant.io/integrations/google_assistant_sdk/) and select **Control Entities with Google Assistant SDK Execution** in FaserF’s integration. **Cloud Only** mode is sufficient for linked devices.
+
+> [!TIP]
+> **Control ORVIBO devices through Amazon Alexa**
+>
+> If your ORVIBO devices are already linked to Alexa, you can import and control supported devices in Home Assistant using the [Alexa Media Player fork (v5.23.0)](https://github.com/Kosztyk/alexa_media_player/releases/tag/v5.23.0).
+>
+> Use the integration’s device picker to choose which devices to import. Supported ORVIBO RF blinds appear as Home Assistant covers.
+
 <img width="512" height="512" alt="ORVIBO Cloud" src="https://github.com/user-attachments/assets/10a03183-279c-44c6-9bff-c0eaab6959f2" />
 
 # ORVIBO Cloud for Home Assistant
@@ -34,6 +48,7 @@ A native Home Assistant integration for **ORVIBO Cloud / HomeMate**, including R
 | Daikin ARC433A87-compatible | `10502` | Allone Pro (`67`) | Off / Auto / Cool / Heat / Dry / Fan only; 16–30 °C; Auto / Low / Medium / High fan; vertical swing; Eco / Comfort |
 | BAXI Anori JSG35 | `7404` | Magic Cube (`30`) | Off / Cool / Heat, 16–32 °C (19–23 °C tested on hardware), Low / Medium / High fan, Off / Vertical / Horizontal / Both swing, Turbo / Silence / iFeel / Display |
 | Vivax / Midea 48-bit | `7579` | Allone Pro (`67`) | Off / Auto / Cool / Heat / Dry / Fan only; 17–30 °C; Auto / Low / Medium / High fan; tested Kaysun-compatible vertical swing toggle |
+| Hitachi RAR-2P2 | `11232` | AllOne Pro (`67`) | Off / Cool / Heat / Dry / Fan only; 16–32 °C targets; Auto / Low / Medium / High fan; contributor-tested in the experimental integration |
 
 AC devices are matched by exact HomeMate virtual remote type `5`, subtype `2`, numeric profile ID and a compatible discovered hub. Merely naming a remote “Daikin”, “BAXI” or “Vivax” is not sufficient.
 
@@ -42,6 +57,12 @@ Carlos (@matexdj) verified horizontal-only louver movement on `v1.4.1b9` and obs
 **Daikin:** Contributor hardware testing on the v1.4.0b1 candidate confirmed Heat, Cool, Off, Auto, Dry, Fan only, low/high fan, vertical swing, Eco and Comfort. Not every possible combination has been independently captured. The Daikin encoder retains its validated OFF signal and existing waveform logic.
 
 **Vivax:** The maintainer physically confirmed Midea 48-bit mode/temperature/fan commands and the alternative Kaysun/Midea swing packet `0xA202FFFFFF7E`; the standard `0xA201FFFFFF7C` did not actuate this unit. Swing is a **relative toggle**; state may diverge after controlling the AC outside Home Assistant. The Kaysun packet is restricted to this profile and must not be used for arbitrary Midea devices.
+
+**Hitachi:** Carlos (@matexdj) physically confirmed all exposed controls for
+the RAR-2P2 remote / HomeMate profile `11232` on an AllOne Pro in the experimental
+integration. The indoor-unit model is unknown. The upstream adaptation has offline
+tests; no new live upstream installation was tested. Auto operating mode, swing,
+timers and presets are not implemented. See the [Hitachi validation report](https://github.com/Kosztyk/orvibo_cloud/blob/main/HITACHI_VALIDATION.md).
 
 ### Climate state and availability
 

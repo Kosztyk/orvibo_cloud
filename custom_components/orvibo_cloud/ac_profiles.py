@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 from .control import OrviboControlCommand, OrviboInfrared
 from .daikin_arc433 import FAN_CODES, HVAC_CODES, daikin_signal
+from .hitachi_264 import hitachi_264_signal
 from .midea_48 import MIDEA_FANS, MIDEA_MODES, midea48_signal, midea48_swing_toggle_signal
 from .protocol import OrviboDevice
 
@@ -206,7 +207,34 @@ def _midea_7579_swing_toggle() -> OrviboControlCommand:
     )
 
 
+def _hitachi_11232_command(state: ACState) -> OrviboControlCommand:
+    """RAR-2P2 route verified by the owner through an AllOne Pro."""
+    powered = state.mode != "off"
+    mode = state.mode if powered else state.previous_mode
+    return OrviboControlCommand(
+        "ir control", 0,
+        infrared=hitachi_264_signal(
+            power=powered, mode=mode or "heat",
+            temperature=state.temperature if state.temperature is not None else 23,
+            fan=state.fan or "auto",
+        ),
+    )
+
+
 IR_PROFILES = {
+    # HomeMate 11232 + AllOne Pro, identified by the owner's RAR-2P2 remote.
+    # Owner verified exposed controls; swing/timer features remain unsupported.
+    ("5", "2", "11232"): ACProfile(
+        manufacturer="Hitachi",
+        remote="RAR-2P2",
+        default=ACState(temperature=23, fan="auto"),
+        modes=("off", "heat", "cool", "dry", "fan_only"),
+        encode=_hitachi_11232_command,
+        turn_on_mode="heat",
+        temperatures=range(16, 33),
+        fans=("auto", "low", "medium", "high"),
+        remember_settings=True,
+    ),
     ("5", "2", "10502"): ACProfile(
         manufacturer="Daikin", remote="ARC433A87",
         default=ACState(temperature=23, fan="auto", swing="off", preset="none"),
