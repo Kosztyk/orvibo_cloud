@@ -34,6 +34,7 @@ A native Home Assistant integration for **ORVIBO Cloud / HomeMate**, including R
 | Daikin ARC433A87-compatible | `10502` | Allone Pro (`67`) | Off / Auto / Cool / Heat / Dry / Fan only; 16–30 °C; Auto / Low / Medium / High fan; vertical swing; Eco / Comfort |
 | BAXI Anori JSG35 | `7404` | Magic Cube (`30`) | Off / Cool / Heat, 16–32 °C (19–23 °C tested on hardware), Low / Medium / High fan, Off / Vertical / Horizontal / Both swing, Turbo / Silence / iFeel / Display |
 | Vivax / Midea 48-bit | `7579` | Allone Pro (`67`) | Off / Auto / Cool / Heat / Dry / Fan only; 17–30 °C; Auto / Low / Medium / High fan; tested Kaysun-compatible vertical swing toggle |
+| Hitachi RAR-2P2 | `11232` | AllOne Pro (`67`) | Off / Cool / Heat / Dry / Fan only; 16–32 °C targets; Auto / Low / Medium / High fan; contributor-tested in the experimental integration |
 
 AC devices are matched by exact HomeMate virtual remote type `5`, subtype `2`, numeric profile ID and a compatible discovered hub. Merely naming a remote “Daikin”, “BAXI” or “Vivax” is not sufficient.
 
@@ -42,6 +43,12 @@ Carlos (@matexdj) verified horizontal-only louver movement on `v1.4.1b9` and obs
 **Daikin:** Contributor hardware testing on the v1.4.0b1 candidate confirmed Heat, Cool, Off, Auto, Dry, Fan only, low/high fan, vertical swing, Eco and Comfort. Not every possible combination has been independently captured. The Daikin encoder retains its validated OFF signal and existing waveform logic.
 
 **Vivax:** The maintainer physically confirmed Midea 48-bit mode/temperature/fan commands and the alternative Kaysun/Midea swing packet `0xA202FFFFFF7E`; the standard `0xA201FFFFFF7C` did not actuate this unit. Swing is a **relative toggle**; state may diverge after controlling the AC outside Home Assistant. The Kaysun packet is restricted to this profile and must not be used for arbitrary Midea devices.
+
+**Hitachi:** Carlos (@matexdj) physically confirmed all exposed controls for
+the RAR-2P2 remote / HomeMate profile `11232` on an AllOne Pro in the experimental
+integration. The indoor-unit model is unknown. The upstream adaptation has offline
+tests; no new live upstream installation was tested. Auto operating mode, swing,
+timers and presets are not implemented. See the [Hitachi validation report](https://github.com/Kosztyk/orvibo_cloud/blob/main/HITACHI_VALIDATION.md).
 
 ### Climate state and availability
 
