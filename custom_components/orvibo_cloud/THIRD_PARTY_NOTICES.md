@@ -54,6 +54,22 @@ protocols and physical testing. The Kaysun `0xA202FFFFFF7E` vertical swing
 code is physically verified only for the tested Vivax/Kaysun-compatible model;
 on other Midea devices it can perform a different function, including Econo.
 
+## Hitachi AC264 source attribution and license treatment
+
+`custom_components/orvibo_cloud/hitachi_264.py` uses reset constants, field
+layout, inverted-byte pairs and timings corresponding to IRremoteESP8266
+[`src/ir_Hitachi.h`](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/ir_Hitachi.h)
+(Copyright 2018-2020 David Conran) and
+[`src/ir_Hitachi.cpp`](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/ir_Hitachi.cpp)
+(Copyright 2018-2019 David Conran). Carlos (@matexdj) contributed the Python
+encoder and owner-reported RAR-2P2 hardware validation.
+
+As with the Daikin encoder, treat this file conservatively as an
+LGPL-2.1-only-covered adaptation. Its SPDX identifier and notices point to the
+existing root and bundled `LICENSES/LGPL-2.1.txt`. No independent clean-room
+authorship or MIT relicensing is claimed. The exact profile adapter and tests
+remain under the repository's existing licensing terms.
+
 ## Scope and future provenance work
 
 This review establishes matching Daikin reset constants, upstream copyright,
